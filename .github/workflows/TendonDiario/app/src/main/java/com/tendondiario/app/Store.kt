@@ -3,7 +3,7 @@ package com.tendondiario.app
 import android.content.Context
 import java.time.LocalDate
 
-/** Guarda la racha, la última sesión y la hora del recordatorio. */
+/** Guarda la racha, el historial de días, la zona elegida y la hora del recordatorio. */
 object Store {
     private fun sp(c: Context) = c.getSharedPreferences("rehab", Context.MODE_PRIVATE)
 
@@ -23,6 +23,20 @@ object Store {
 
     fun doneToday(c: Context): Boolean = lastDone(c) == LocalDate.now()
 
+    /** Todos los días en que se completó una sesión. */
+    fun allDays(c: Context): Set<LocalDate> {
+        val result = HashSet<LocalDate>()
+        val stored = sp(c).getStringSet("days", null)
+        if (stored != null) {
+            for (s in stored) result.add(LocalDate.parse(s))
+        }
+        val last = lastDone(c)
+        if (last != null) result.add(last)
+        return result
+    }
+
+    fun totalSessions(c: Context): Int = allDays(c).size
+
     /** Registra la sesión de hoy. Devuelve false si ya estaba registrada. */
     fun complete(c: Context): Boolean {
         val today = LocalDate.now()
@@ -30,12 +44,24 @@ object Store {
         if (last == today) return false
         val newStreak = if (last == today.minusDays(1)) rawStreak(c) + 1 else 1
         val best = maxOf(sp(c).getInt("best", 0), newStreak)
+
+        val days = HashSet<String>()
+        val stored = sp(c).getStringSet("days", null)
+        if (stored != null) days.addAll(stored)
+        days.add(today.toString())
+
         sp(c).edit()
             .putString("last", today.toString())
             .putInt("streak", newStreak)
             .putInt("best", best)
+            .putStringSet("days", days)
             .apply()
         return true
+    }
+
+    fun zone(c: Context): Int = sp(c).getInt("zone", 0)
+    fun setZone(c: Context, value: Int) {
+        sp(c).edit().putInt("zone", value).apply()
     }
 
     fun hour(c: Context): Int = sp(c).getInt("hour", 19)

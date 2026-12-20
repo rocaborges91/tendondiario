@@ -67,10 +67,16 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:text="Sesión de hoy"
+            android:text="Rutina de hoy"
             android:textColor="@color/text"
             android:textSize="20sp"
             android:textStyle="bold" />
+
+        <Spinner
+            android:id="@+id/zoneSpinner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" />
 
         <LinearLayout
             android:id="@+id/exerciseList"
@@ -89,6 +95,96 @@
             android:backgroundTint="@color/green"
             android:text="Completar sesión de hoy"
             android:textColor="#FFFFFF" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Calendario"
+            android:textColor="@color/text"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/card_bg"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnPrevMonth"
+                    android:layout_width="56dp"
+                    android:layout_height="44dp"
+                    android:backgroundTint="@color/green_dark"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:text="◀"
+                    android:textColor="#FFFFFF" />
+
+                <TextView
+                    android:id="@+id/monthText"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="Mes"
+                    android:textColor="@color/text"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btnNextMonth"
+                    android:layout_width="56dp"
+                    android:layout_height="44dp"
+                    android:backgroundTint="@color/green_dark"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:text="▶"
+                    android:textColor="#FFFFFF" />
+            </LinearLayout>
+
+            <GridLayout
+                android:id="@+id/calendarGrid"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:columnCount="7" />
+
+            <TextView
+                android:id="@+id/calendarSummary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text=""
+                android:textColor="@color/muted"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Logros"
+            android:textColor="@color/text"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/badgeList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/card_bg"
+            android:orientation="vertical"
+            android:padding="12dp" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -145,7 +241,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
-            android:text="Los ejercicios de ejemplo deben ser revisados por un kinesiólogo o fisioterapeuta. Esta app no reemplaza una evaluación médica."
+            android:text="Los ejercicios son solo ejemplos y deben ser revisados por un kinesiólogo o fisioterapeuta. Esta app no reemplaza una evaluación médica."
             android:textColor="@color/muted"
             android:textSize="12sp" />
     </LinearLayout>
