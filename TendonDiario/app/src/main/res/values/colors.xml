@@ -1,8 +1,11 @@
 <resources>
-    <color name="green">#2E9D6B</color>
-    <color name="green_dark">#1F7A52</color>
-    <color name="bg">#F4F7F5</color>
-    <color name="card">#FFFFFF</color>
-    <color name="text">#1E2A25</color>
-    <color name="muted">#6B7A73</color>
+    <color name="green">#19B26B</color>
+    <color name="green_light">#2EE08A</color>
+    <color name="green_dark">#0F7F4D</color>
+    <color name="bg">#121212</color>
+    <color name="card">#1C1C1E</color>
+    <color name="stroke">#2E2E30</color>
+    <color name="nav">#18181A</color>
+    <color name="text">#FFFFFF</color>
+    <color name="muted">#9A9AA0</color>
 </resources>

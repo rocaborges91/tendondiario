@@ -1,14 +1,13 @@
-# Tendón Diario
+# Tendón Diario (v3.0)
 
-App Android simple: lista de ejercicios del día, racha de días seguidos,
-recordatorio diario y widget de pantalla de inicio.
+Interfaz oscura con 3 secciones (Inicio, Historial, Ajustes), 6 zonas con rutinas,
+temporizadores de ejercicios, racha, calendario, logros, recordatorio diario y widget.
 
-## Generar el APK con GitHub (sin instalar nada)
-1. Crea una cuenta gratis en https://github.com y un repositorio nuevo.
-2. Sube TODO el contenido de esta carpeta (incluida la carpeta .github).
-3. Entra a la pestaña "Actions" y espera a que termine "Build APK" (3-6 minutos).
-4. Abre esa ejecución, baja hasta "Artifacts" y descarga TendonDiario-apk.
-5. Descomprime el .zip: dentro está app-debug.apk. Arrástralo a BlueStacks.
+## Generar el APK con GitHub
+1. Sube TODO el contenido de esta carpeta a tu repositorio (reemplaza los archivos existentes).
+2. Pestaña "Actions": espera a que termine "Build APK".
+3. Descarga el artefacto TendonDiario-apk y descomprímelo: dentro está app-debug.apk.
 
-## Para modificar los ejercicios
-Edita la lista `exercises` en app/src/main/java/com/tendondiario/app/MainActivity.kt
+## Editar ejercicios
+app/src/main/java/com/tendondiario/app/Routines.kt
+(workSec = 0 significa ejercicio por repeticiones, sin temporizador)
